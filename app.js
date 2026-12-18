@@ -8,7 +8,8 @@ function showPage(name){
 }
 navButtons.forEach(button=>button.addEventListener("click",()=>showPage(button.dataset.page)));
 document.getElementById("menuToggle").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
-document.getElementById("today").textContent=new Intl.DateTimeFormat("pt-BR",{dateStyle:"medium"}).format(new Date());
+const todayElement=document.getElementById("today");
+if(todayElement) todayElement.textContent=new Intl.DateTimeFormat("pt-BR",{dateStyle:"medium"}).format(new Date());
 document.getElementById("fillDemo").addEventListener("click",()=>{document.getElementById("diplomaCode").value="GABRIEL-DEMO-2026";document.getElementById("diplomaCode").focus();});
 let queryCount=0;
 const form=document.getElementById("diplomaForm");
