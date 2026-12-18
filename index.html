@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Protótipo independente de gestão e consulta documental. Ambiente demonstrativo.">
+  <title>Portal de Gestão Documental — Demonstração</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="demo-banner">AMBIENTE DE DEMONSTRAÇÃO • NÃO OFICIAL • REGISTROS FICTÍCIOS</div>
+  <header class="topbar">
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+    <a class="brand" href="#" data-page="home"><span class="brand-mark">A</span><span>Portal de Gestão <small>Documental</small></span></a>
+    <div class="top-actions"><span class="environment">Protótipo local</span><span class="avatar">D</span></div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-caption">MENU PRINCIPAL</div>
+      <button class="nav-item active" data-page="home"><span>▦</span> Painel principal</button>
+      <div class="side-caption">DOCUMENTOS</div>
+      <button class="nav-item" data-page="diploma"><span>▤</span> Diploma</button>
+      <button class="nav-item" data-page="certificate"><span>▧</span> Certificado</button>
+      <button class="nav-item" data-page="upload"><span>⇧</span> Envio de documentos</button>
+      <div class="side-caption">PROCESSOS</div>
+      <button class="nav-item" data-page="history"><span>◷</span> Histórico</button>
+      <button class="nav-item" data-page="tasks"><span>☷</span> Minhas tarefas</button>
+      <button class="nav-item" data-page="monitor"><span>▥</span> Monitoramento</button>
+      <div class="side-foot">Versão demonstrativa 0.1</div>
+    </aside>
+
+    <main class="content">
+      <section class="page active" id="page-home">
+        <div class="page-heading"><div><div class="eyebrow">VISÃO GERAL</div><h1>Painel principal</h1><p>Acesso rápido aos módulos do portal.</p></div><span class="date-chip" id="today"></span></div>
+        <div class="notice"><strong>Modo demonstração</strong><span>Este protótipo não consulta nem emite documentos oficiais. Os dados apresentados são fictícios.</span></div>
+        <div class="module-grid">
+          <button class="module-card" data-page="diploma"><span class="module-icon">▤</span><strong>Diploma</strong><small>Consultar registro demonstrativo</small></button>
+          <button class="module-card" data-page="certificate"><span class="module-icon">▧</span><strong>Certificado</strong><small>Área demonstrativa</small></button>
+          <button class="module-card" data-page="upload"><span class="module-icon">⇧</span><strong>Diploma Upload</strong><small>Envio de documentos</small></button>
+          <button class="module-card" data-page="history"><span class="module-icon">◷</span><strong>Histórico</strong><small>Consultas desta demonstração</small></button>
+          <button class="module-card" data-page="tasks"><span class="module-icon">☷</span><strong>Minhas tarefas</strong><small>Área de tarefas</small></button>
+          <button class="module-card" data-page="monitor"><span class="module-icon">▥</span><strong>Painel de monitoramento</strong><small>Indicadores ilustrativos</small></button>
+        </div>
+      </section>
+
+      <section class="page" id="page-diploma">
+        <div class="page-heading"><div><div class="eyebrow">DOCUMENTOS / CONSULTA</div><h1>Buscar diploma</h1><p>Informe o código de demonstração para visualizar o registro fictício.</p></div></div>
+        <div class="search-card">
+          <div class="card-title"><span class="module-icon">▤</span><div><h2>Consulta de diploma</h2><p>Preencha o código informado no exemplo.</p></div></div>
+          <form id="diplomaForm">
+            <label for="diplomaCode">Código do diploma <em>*</em></label>
+            <input id="diplomaCode" name="code" autocomplete="off" placeholder="Digite o código do diploma" required>
+            <div class="hint">Código de teste: <button type="button" class="text-button" id="fillDemo">GABRIEL-DEMO-2026</button></div>
+            <button class="primary-button" type="submit">Consultar diploma <span>→</span></button>
+            <p class="form-message" id="formMessage" role="status"></p>
+          </form>
+        </div>
+        <div class="result-card hidden" id="diplomaResult">
+          <div class="result-head"><div><span class="status-pill">REGISTRO FICTÍCIO</span><h2>Diploma — Gabriel</h2></div><span class="doc-symbol">▤</span></div>
+          <div class="watermark">DEMONSTRAÇÃO<br>SEM VALIDADE OFICIAL</div>
+          <div class="data-grid">
+            <div><small>Nome do aluno</small><strong>Gabriel (aluno fictício)</strong></div>
+            <div><small>Código demonstrativo</small><strong>GABRIEL-DEMO-2026</strong></div>
+            <div><small>Curso</small><strong>Curso ilustrativo — sem vínculo acadêmico</strong></div>
+            <div><small>Instituição</small><strong>Instituição fictícia para teste</strong></div>
+            <div><small>Data de conclusão</small><strong>15/12/2026 (exemplo)</strong></div>
+            <div><small>Registro</small><strong>DEMO-0001 — não oficial</strong></div>
+          </div>
+          <div class="result-warning">Este resultado é apenas um dado de teste para validar a navegação e o formulário. Não comprova conclusão de curso, registro acadêmico ou autenticidade de diploma.</div>
+        </div>
+      </section>
+
+      <section class="page" id="page-certificate"><div class="page-heading"><div><div class="eyebrow">DOCUMENTOS</div><h1>Certificado</h1><p>Módulo reservado para implementação da consulta de certificados.</p></div></div><div class="empty-state">Este módulo ainda não foi implementado.</div></section>
+      <section class="page" id="page-upload"><div class="page-heading"><div><div class="eyebrow">DOCUMENTOS</div><h1>Envio de documentos</h1><p>Área demonstrativa para futura implementação.</p></div></div><div class="empty-state">O envio de arquivos será implementado após definirmos as regras de acesso e armazenamento.</div></section>
+      <section class="page" id="page-history"><div class="page-heading"><div><div class="eyebrow">PROCESSOS</div><h1>Histórico</h1><p>Consultas realizadas nesta sessão.</p></div></div><div class="empty-state" id="historyList">Nenhuma consulta realizada.</div></section>
+      <section class="page" id="page-tasks"><div class="page-heading"><div><div class="eyebrow">PROCESSOS</div><h1>Minhas tarefas</h1><p>Área de tarefas do usuário.</p></div></div><div class="empty-state">Nenhuma tarefa demonstrativa cadastrada.</div></section>
+      <section class="page" id="page-monitor"><div class="page-heading"><div><div class="eyebrow">GESTÃO</div><h1>Painel de monitoramento</h1><p>Indicadores ilustrativos do protótipo.</p></div></div><div class="stats"><div class="stat-card"><small>Consultas nesta sessão</small><strong id="queryCount">0</strong></div><div class="stat-card"><small>Registros oficiais conectados</small><strong>0</strong></div><div class="stat-card"><small>Ambiente</small><strong>DEMO</strong></div></div></section>
+      <footer>Protótipo independente para desenvolvimento • Não é um portal oficial de emissão ou validação de diplomas.</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
