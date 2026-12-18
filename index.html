@@ -32,29 +32,48 @@
 
     <main class="content">
       <section class="page active" id="page-home">
-        <div class="page-heading"><div><div class="eyebrow">VISÃO GERAL</div><h1>Painel principal</h1><p>Acesso rápido aos módulos do portal.</p></div><span class="date-chip" id="today"></span></div>
-        <div class="notice"><strong>Modo demonstração</strong><span>Este protótipo não consulta nem emite documentos oficiais. Os dados apresentados são fictícios.</span></div>
-        <div class="module-grid">
-          <button class="module-card" data-page="diploma"><span class="module-icon">▤</span><strong>Diploma</strong><small>Consultar registro demonstrativo</small></button>
-          <button class="module-card" data-page="certificate"><span class="module-icon">▧</span><strong>Certificado</strong><small>Área demonstrativa</small></button>
-          <button class="module-card" data-page="upload"><span class="module-icon">⇧</span><strong>Diploma Upload</strong><small>Envio de documentos</small></button>
-          <button class="module-card" data-page="history"><span class="module-icon">◷</span><strong>Histórico</strong><small>Consultas desta demonstração</small></button>
-          <button class="module-card" data-page="tasks"><span class="module-icon">☷</span><strong>Minhas tarefas</strong><small>Área de tarefas</small></button>
-          <button class="module-card" data-page="monitor"><span class="module-icon">▥</span><strong>Painel de monitoramento</strong><small>Indicadores ilustrativos</small></button>
+        <div class="legacy-dashboard">
+          <div class="module-grid">
+            <div class="legacy-module"><span>Workflow</span><button data-page="tasks">Workflow</button></div>
+            <div class="legacy-module"><span>Workflow Insights</span><button data-page="monitor">Workflow Insights</button></div>
+            <div class="legacy-module"><span>Diploma</span><button data-page="diploma">Diploma</button></div>
+            <div class="legacy-module"><span>Certificado</span><button data-page="certificate">Certificado</button></div>
+            <div class="legacy-module"><span>Diploma Upload</span><button data-page="upload">Diploma Upload</button></div>
+            <div class="legacy-module"><span>Histórico</span><button data-page="history">Histórico</button></div>
+            <div class="legacy-module"><span>Forms</span><button data-page="upload">Forms</button></div>
+            <div class="legacy-module"><span>Flow Monitor</span><button data-page="monitor">Flow Monitor</button></div>
+            <div class="legacy-module"><span>Temporality</span><button data-page="monitor">Temporality</button></div>
+            <div class="legacy-module"><span>Listagem de Processos</span><button data-page="history">Listagem de Processos</button></div>
+            <div class="legacy-module"><span>Painel de Monitoramento</span><button data-page="monitor">Painel de Monitoramento</button></div>
+            <div class="legacy-module"><span>Pesquisa Avançada</span><button data-page="diploma">Pesquisa Avançada</button></div>
+            <div class="legacy-module"><span>Minhas Tarefas</span><button data-page="tasks">Minhas Tarefas</button></div>
+            <div class="legacy-module"><span>Configurador / Índices</span><button data-page="monitor">Configurador / Índices</button></div>
+            <div class="legacy-module"><span>Configurador / Temporalidade</span><button data-page="monitor">Configurador / Temporalidade</button></div>
+            <div class="legacy-module"><span>Monitor de Tarefas</span><button data-page="tasks">Monitor de Tarefas</button></div>
+          </div>
+          <div class="demo-note">Ambiente independente de demonstração — módulos e registros fictícios.</div>
         </div>
       </section>
 
       <section class="page" id="page-diploma">
-        <div class="page-heading"><div><div class="eyebrow">DOCUMENTOS / CONSULTA</div><h1>Buscar diploma</h1><p>Informe o código de demonstração para visualizar o registro fictício.</p></div></div>
-        <div class="search-card">
-          <div class="card-title"><span class="module-icon">▤</span><div><h2>Consulta de diploma</h2><p>Preencha o código informado no exemplo.</p></div></div>
-          <form id="diplomaForm">
+        <div class="diploma-shell">
+          <div class="diploma-topline"><span class="legacy-logo">portal <b>acadêmico</b></span><span>Ambiente de demonstração</span></div>
+          <div class="diploma-workspace">
+            <aside class="diploma-links"><a href="#" data-info="IES emissora">Ver Dados da IES Emissora</a><a href="#" data-info="Curso">Ver Dados do Curso</a><a href="#" data-info="Registro">Ver Dados do Registro</a></aside>
+            <div class="diploma-blank"></div>
+            <div class="search-overlay">
+              <div class="search-card">
+                <h2>Buscar Diploma</h2>
+                <form id="diplomaForm">
             <label for="diplomaCode">Código do diploma <em>*</em></label>
             <input id="diplomaCode" name="code" autocomplete="off" placeholder="Digite o código do diploma" required>
             <div class="hint">Código de teste: <button type="button" class="text-button" id="fillDemo">GABRIEL-DEMO-2026</button></div>
             <button class="primary-button" type="submit">Consultar diploma <span>→</span></button>
             <p class="form-message" id="formMessage" role="status"></p>
-          </form>
+                </form>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="result-card hidden" id="diplomaResult">
           <div class="result-head"><div><span class="status-pill">REGISTRO FICTÍCIO</span><h2>Diploma — Gabriel</h2></div><span class="doc-symbol">▤</span></div>
